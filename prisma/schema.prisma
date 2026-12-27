@@ -1,0 +1,206 @@
+// TALLA — Woman's Wear
+// Prisma schema — Phase 0/1: Catalog, Variants, Inventory
+// SQLite for local development; portable to PostgreSQL for production.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────────── Catalog ─────────────────────────────
+
+model Category {
+  id            String     @id @default(cuid())
+  slug          String     @unique
+  nameAr        String
+  nameEn        String
+  descriptionAr String?
+  descriptionEn String?
+  image         String?
+  sortOrder     Int        @default(0)
+  isActive      Boolean    @default(true)
+  parentId      String?
+  parent        Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children      Category[] @relation("CategoryTree")
+  products      Product[]
+  sizeChartId   String?
+  sizeChart     SizeChart? @relation("CategorySizeChart", fields: [sizeChartId], references: [id])
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([parentId])
+  @@index([isActive])
+}
+
+model Collection {
+  id            String              @id @default(cuid())
+  slug          String              @unique
+  nameAr        String
+  nameEn        String
+  descriptionAr String?
+  descriptionEn String?
+  banner        String?
+  startsAt      DateTime?
+  endsAt        DateTime?
+  isActive      Boolean             @default(true)
+  sortOrder     Int                 @default(0)
+  products      ProductCollection[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+}
+
+model Product {
+  id            String              @id @default(cuid())
+  slug          String              @unique
+  nameAr        String
+  nameEn        String
+  descriptionAr String
+  descriptionEn String
+  shortDescAr   String?
+  shortDescEn   String?
+  // Prices in EGP piasters (integer) to avoid float errors
+  priceRegular  Int
+  priceSale     Int?
+  costPurchase  Int                 @default(0)
+  costExtra     Int                 @default(0)
+  sku           String?             @unique
+  materialAr    String?
+  materialEn    String?
+  careAr        String?
+  careEn        String?
+  status        String              @default("ACTIVE") // DRAFT | ACTIVE | ARCHIVED
+  isFeatured    Boolean             @default(false)
+  isNewArrival  Boolean             @default(false)
+  isBestSeller  Boolean             @default(false)
+  seoTitleAr    String?
+  seoTitleEn    String?
+  seoDescAr     String?
+  seoDescEn     String?
+  categoryId    String
+  category      Category            @relation(fields: [categoryId], references: [id])
+  collections   ProductCollection[]
+  images        ProductImage[]
+  variants      ProductVariant[]
+  sizeChartId   String?
+  sizeChart     SizeChart?          @relation("ProductSizeChart", fields: [sizeChartId], references: [id])
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  deletedAt     DateTime? // soft delete
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([isNewArrival, isBestSeller, isFeatured])
+  @@index([createdAt])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altAr     String?
+  altEn     String?
+  colorId   String? // color-specific imagery
+  color     Color?  @relation(fields: [colorId], references: [id])
+  sortOrder Int     @default(0)
+
+  @@index([productId])
+}
+
+model Size {
+  id        String           @id @default(cuid())
+  label     String           @unique // S, M, L, XL, XXL, custom labels
+  nameAr    String
+  nameEn    String
+  sortOrder Int              @default(0)
+  variants  ProductVariant[]
+  rows      SizeChartRow[]
+}
+
+model Color {
+  id       String           @id @default(cuid())
+  slug     String           @unique
+  nameAr   String
+  nameEn   String
+  hex      String
+  variants ProductVariant[]
+  images   ProductImage[]
+}
+
+model ProductVariant {
+  id            String              @id @default(cuid())
+  productId     String
+  product       Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  colorId       String
+  color         Color               @relation(fields: [colorId], references: [id])
+  sizeId        String
+  size          Size                @relation(fields: [sizeId], references: [id])
+  sku           String              @unique
+  stock         Int                 @default(0)
+  priceOverride Int? // per-variant price if needed
+  isActive      Boolean             @default(true)
+  movements     InventoryMovement[]
+
+  @@unique([productId, colorId, sizeId])
+  @@index([productId])
+}
+
+// ─────────────────────── Size Guide ───────────────────────
+
+model SizeChart {
+  id         String         @id @default(cuid())
+  nameAr     String
+  nameEn     String
+  rows       SizeChartRow[]
+  categories Category[]     @relation("CategorySizeChart")
+  products   Product[]      @relation("ProductSizeChart")
+}
+
+// measurements in cm per size
+model SizeChartRow {
+  id          String    @id @default(cuid())
+  chartId     String
+  chart       SizeChart @relation(fields: [chartId], references: [id], onDelete: Cascade)
+  sizeId      String
+  size        Size      @relation(fields: [sizeId], references: [id])
+  chest       Float?
+  waist       Float?
+  hips        Float?
+  shoulder    Float?
+  sleeve      Float?
+  totalLength Float?
+  pantsLength Float?
+
+  @@unique([chartId, sizeId])
+}
+
+// ─────────────────────── Inventory ───────────────────────
+
+model InventoryMovement {
+  id        String         @id @default(cuid())
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  delta     Int // +in / -out
+  reason    String // SEED | ORDER | RESTOCK | RETURN | ADJUSTMENT | CANCEL
+  note      String?
+  createdAt DateTime       @default(now())
+
+  @@index([variantId])
+  @@index([createdAt])
+}
+
+// ─────────────────────── Collections join ───────────────────────
+
+model ProductCollection {
+  productId    String
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  collectionId String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  sortOrder    Int        @default(0)
+
+  @@id([productId, collectionId])
+}
