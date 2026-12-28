@@ -120,17 +120,14 @@ export default async function ProductPage({ params }: Props) {
             <Section title={dictLabel(d.product.description)}>
               <p className="text-sm leading-8 text-charcoal/75">{isAr ? product.descriptionAr : product.descriptionEn}</p>
             </Section>
-            <Section title={dictLabel(d.product.material)}>
-              <p className="text-sm leading-8 text-charcoal/75">{isAr ? product.materialAr : product.materialEn}</p>
-            </Section>
             <Section title={dictLabel(d.product.care)}>
               <p className="text-sm leading-8 text-charcoal/75">{isAr ? product.careAr : product.careEn}</p>
             </Section>
             <Section title={dictLabel(d.product.shipping)}>
               <p className="text-sm leading-8 text-charcoal/75">
                 {isAr
-                  ? "التوصيل لجميع محافظات مصر خلال ٢-٥ أيام عمل. الاستبدال والإرجاع متاح خلال ١٤ يومًا من الاستلام بحالة القطعة الأصلية."
-                  : "Delivery to all Egyptian governorates within 2–5 business days. Returns and exchanges available within 14 days of delivery in original condition."}
+                  ? "التوصيل لجميع محافظات مصر خلال ٢-٥ أيام عمل. الاستبدال والإرجاع متاح خلال ٧ أيام من الاستلام بحالة القطعة الأصلية."
+                  : "Delivery to all Egyptian governorates within 2–5 business days. Returns and exchanges available within 7 days of delivery in original condition."}
               </p>
             </Section>
           </div>

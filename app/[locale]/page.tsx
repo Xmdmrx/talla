@@ -2,7 +2,6 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { getDict } from "@/lib/i18n";
 import ProductCard from "@/components/ProductCard";
-import NewsletterForm from "@/components/NewsletterForm";
 
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -136,15 +135,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {bestSellers.map((p) => (
             <ProductCard key={p.id} product={p} locale={locale as "ar" | "en"} />
           ))}
-        </div>
-      </section>
-
-      {/* ── Newsletter ── */}
-      <section className="border-t border-beige py-16">
-        <div className="mx-auto max-w-xl px-4 text-center">
-          <h2 className="font-display text-2xl text-burgundy">{d.home.newsletter}</h2>
-          <p className="mt-3 text-sm text-charcoal/65">{d.home.newsletterDesc}</p>
-          <NewsletterForm locale={locale as "ar" | "en"} dict={d} />
         </div>
       </section>
     </div>

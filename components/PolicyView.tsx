@@ -21,12 +21,12 @@ const POLICIES: Record<string, PolicyData> = {
     titleAr: "الاستبدال والإرجاع",
     titleEn: "Returns & Exchanges",
     bodyAr: [
-      "يمكنك طلب الاستبدال أو الإرجاع خلال ١٤ يومًا من الاستلام.",
+      "يمكنك طلب الاستبدال أو الإرجاع خلال ٧ أيام من الاستلام.",
       "يجب أن تكون القطعة بحالتها الأصلية مع التاغات ولم تُستخدم أو تُغسل.",
       "لبدء الطلب تواصلي معنا عبر واتساب برقم الطلب وسيتم ترتيب بقية الخطوات.",
     ],
     bodyEn: [
-      "Return or exchange requests can be made within 14 days of delivery.",
+      "Return or exchange requests can be made within 7 days of delivery.",
       "Items must be in original condition with tags attached, unworn and unwashed.",
       "To start a request, contact us on WhatsApp with your order number and we will arrange the rest.",
     ],
