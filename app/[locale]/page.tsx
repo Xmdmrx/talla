@@ -9,17 +9,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const d = getDict(locale);
   const isAr = locale === "ar";
 
-  const [categories, newArrivals, bestSellers] = await Promise.all([
+  const [categories, bestSellers] = await Promise.all([
     db.category.findMany({
       where: { isActive: true, parentId: null },
       orderBy: { sortOrder: "asc" },
       take: 6,
-    }),
-    db.product.findMany({
-      where: { status: "ACTIVE", isNewArrival: true },
-      include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } },
-      orderBy: { createdAt: "desc" },
-      take: 4,
     }),
     db.product.findMany({
       where: { status: "ACTIVE", isBestSeller: true },
@@ -95,21 +89,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {isAr ? c.nameAr : c.nameEn}
               </p>
             </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ── New Arrivals ── */}
-      <section className="mx-auto max-w-7xl px-4 py-16">
-        <div className="mb-8 flex items-end justify-between">
-          <h2 className="font-display text-3xl text-burgundy">{d.home.newArrivals}</h2>
-          <Link href={`/${locale}/shop?sort=newest`} className="link-underline text-sm text-charcoal/70">
-            {d.actions.viewAll}
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
-          {newArrivals.map((p) => (
-            <ProductCard key={p.id} product={p} locale={locale as "ar" | "en"} />
           ))}
         </div>
       </section>
