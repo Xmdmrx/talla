@@ -98,7 +98,7 @@ const ar = {
     hint: "جربي كلمات مختلفة أو تصفحي الفئات.",
   },
   home: {
-    heroKicker: "تشكيلة شتاء ٢٠٢٦",
+    heroKicker: "تشكيلة جديدة كل موسم",
     heroTitle: "أناقة تُروى بالتفاصيل",
     heroDesc: "ترنجات وسوتس بتصاميم راقية وخامات فاخرة، صُممت لتبرز أنوثتك في كل تفصيل.",
     featuredCategories: "تسوقي حسب الفئة",
@@ -228,7 +228,7 @@ const en: Dictionary = {
     hint: "Try different keywords or browse our categories.",
   },
   home: {
-    heroKicker: "Winter 2026 Collection",
+    heroKicker: "A New Collection Every Season",
     heroTitle: "Elegance Told in Details",
     heroDesc: "Tracksuits and suits with refined designs and premium fabrics, made to highlight your femininity in every detail.",
     featuredCategories: "Shop by Category",
