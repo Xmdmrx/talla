@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#F8F7F2"/>
+  <rect x="28" y="28" width="744" height="944" fill="none" stroke="#C6AE87" stroke-width="1.5" opacity="0.6"/>
+  
+  <g stroke="#A98B5C" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M315 300 Q400 260 485 300 L550 480 L488 505 L470 640 Q400 665 330 640 L312 505 L250 480 Z" fill="#C6AE87" opacity="0.16"/>
+    <path d="M315 300 Q400 260 485 300 L550 480 L488 505 L470 640 Q400 665 330 640 L312 505 L250 480 Z"/>
+    <path d="M360 285 L400 380 L440 285" stroke-width="5"/>
+    <path d="M330 640 Q400 590 470 640" stroke-width="4"/>
+  </g>
+  <text x="400.0" y="948" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="10" fill="#64152F" opacity="0.55">TALLA</text>
+  <text x="400.0" y="920" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#C6AE87">BL-01</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="150 120 500 760">
+  <rect x="150" y="120" width="500" height="760" fill="#F8F7F2"/>
+  
+  <g stroke="#292329" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- blazer -->
+    <path d="M330 290 L395 275 L405 300 L395 620 L305 620 L300 430 L322 320 Z" fill="#292329" opacity="0.14"/>
+    <path d="M470 290 L405 275 L395 300 L405 620 L495 620 L500 430 L478 320 Z" fill="#292329" opacity="0.14"/>
+    <path d="M330 290 L395 275 L405 300 L395 620 L305 620 L300 430 L322 320 Z"/>
+    <path d="M470 290 L405 275 L395 300 L405 620 L495 620 L500 430 L478 320 Z"/>
+    <!-- lapels -->
+    <path d="M395 275 L370 340 L400 400 L430 340 Z" fill="#292329" opacity="0.22"/>
+    <path d="M395 275 L370 340 L400 400 L430 340 Z"/>
+    <!-- trousers -->
+    <path d="M330 645 L470 645 L480 850 L420 850 L402 690 L380 850 L320 850 Z" fill="#292329" opacity="0.14"/>
+    <path d="M330 645 L470 645 L480 850 L420 850 L402 690 L380 850 L320 850 Z"/>
+    <line x1="330" y1="663" x2="470" y2="663" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="150 120 500 760">
+  <rect x="150" y="120" width="500" height="760" fill="#F8F7F2"/>
+  
+  <g stroke="#64152F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- bodice -->
+    <path d="M340 265 L460 265 L470 460 L330 460 Z" fill="#64152F" opacity="0.16"/>
+    <path d="M340 265 L460 265 L470 460 L330 460 Z"/>
+    <!-- straps -->
+    <line x1="348" y1="270" x2="360" y2="235"/>
+    <line x1="452" y1="270" x2="440" y2="235"/>
+    <!-- pleated waist -->
+    <path d="M330 460 L470 460 L478 505 L322 505 Z" fill="#64152F" opacity="0.24"/>
+    <path d="M330 460 L470 460 L478 505 L322 505 Z"/>
+    <line x1="352" y1="462" x2="348" y2="503" stroke-width="4"/>
+    <line x1="378" y1="462" x2="376" y2="503" stroke-width="4"/>
+    <line x1="404" y1="462" x2="404" y2="503" stroke-width="4"/>
+    <line x1="430" y1="462" x2="432" y2="503" stroke-width="4"/>
+    <line x1="456" y1="462" x2="460" y2="503" stroke-width="4"/>
+    <!-- skirt -->
+    <path d="M322 505 L478 505 L545 820 Q400 855 255 820 Z" fill="#64152F" opacity="0.14"/>
+    <path d="M322 505 L478 505 L545 820 Q400 855 255 820 Z"/>
+  </g>
+</svg>

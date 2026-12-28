@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="150 120 500 760">
+  <rect x="150" y="120" width="500" height="760" fill="#F8F7F2"/>
+  
+  <g stroke="#6B6B3A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- crewneck -->
+    <path d="M325 295 Q400 265 475 295 L525 345 L545 480 L495 495 L490 615 L310 615 L305 495 L255 480 L275 345 Z" fill="#6B6B3A" opacity="0.14"/>
+    <path d="M325 295 Q400 265 475 295 L525 345 L545 480 L495 495 L490 615 L310 615 L305 495 L255 480 L275 345 Z"/>
+    <path d="M355 300 Q400 320 445 300" stroke-width="5"/>
+    <path d="M345 505 L455 505 L440 575 L360 575 Z"/>
+    <!-- sweatpants -->
+    <path d="M320 635 L480 635 L498 820 Q450 832 435 820 L400 700 L365 820 Q350 832 302 820 Z" fill="#6B6B3A" opacity="0.14"/>
+    <path d="M320 635 L480 635 L498 820 Q450 832 435 820 L400 700 L365 820 Q350 832 302 820 Z"/>
+  </g>
+</svg>

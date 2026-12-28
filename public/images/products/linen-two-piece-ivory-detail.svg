@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="150 120 500 760">
+  <rect x="150" y="120" width="500" height="760" fill="#E9DFD0"/>
+  
+  <g stroke="#8A6D4F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- relaxed shirt -->
+    <path d="M320 290 Q400 255 480 290 L545 430 L490 460 L478 610 L322 610 L310 460 L255 430 Z" fill="#F8F7F2" opacity="0.14"/>
+    <path d="M320 290 Q400 255 480 290 L545 430 L490 460 L478 610 L322 610 L310 460 L255 430 Z"/>
+    <path d="M365 280 L400 340 L435 280" stroke-width="5"/>
+    <line x1="400" y1="345" x2="400" y2="605" stroke-width="4"/>
+    <circle cx="415" cy="420" r="3.5" fill="#8A6D4F" stroke="none"/>
+    <circle cx="415" cy="470" r="3.5" fill="#8A6D4F" stroke="none"/>
+    <!-- wide pants -->
+    <path d="M322 630 L478 630 L505 840 L430 842 L400 690 L370 842 L295 840 Z" fill="#F8F7F2" opacity="0.14"/>
+    <path d="M322 630 L478 630 L505 840 L430 842 L400 690 L370 842 L295 840 Z"/>
+    <path d="M322 660 Q400 675 478 660" stroke-width="4"/>
+  </g>
+</svg>
