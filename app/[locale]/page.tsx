@@ -100,21 +100,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* ── Collections strip ── */}
-      <section className="bg-charcoal py-14 text-ivory">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-12 gap-y-4 px-4 text-center">
-          {collections.map((c) => (
-            <Link
-              key={c.id}
-              href={`/${locale}/collections/${c.slug}`}
-              className="font-display text-lg tracking-wide text-ivory/90 hover:text-gold"
-            >
-              {isAr ? c.nameAr : c.nameEn}
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* ── New Arrivals ── */}
       <section className="mx-auto max-w-7xl px-4 py-16">
         <div className="mb-8 flex items-end justify-between">
