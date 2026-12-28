@@ -10,7 +10,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const d = getDict(locale);
   const isAr = locale === "ar";
 
-  const [categories, newArrivals, bestSellers, collections] = await Promise.all([
+  const [categories, newArrivals, bestSellers] = await Promise.all([
     db.category.findMany({
       where: { isActive: true, parentId: null },
       orderBy: { sortOrder: "asc" },
@@ -28,7 +28,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       orderBy: { createdAt: "desc" },
       take: 4,
     }),
-    db.collection.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
   ]);
 
   return (

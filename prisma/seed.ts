@@ -84,7 +84,6 @@ async function main() {
     { slug: "tracksuits", nameAr: "ترنجات", nameEn: "Tracksuits", chart: tracksuitChart.id, sort: 1 },
     { slug: "suits", nameAr: "سوتس", nameEn: "Suits", chart: null, sort: 2 },
     { slug: "casual", nameAr: "كاجوال", nameEn: "Casual Wear", chart: null, sort: 3 },
-    { slug: "two-piece", nameAr: "أطقم قطعتين", nameEn: "Two-Piece Sets", chart: null, sort: 4 },
     { slug: "tops", nameAr: "بلوزات وقمصان", nameEn: "Tops & Shirts", chart: null, sort: 5 },
     { slug: "pants", nameAr: "بناطيل", nameEn: "Pants & Trousers", chart: null, sort: 6 },
     { slug: "dresses", nameAr: "فساتين", nameEn: "Dresses", chart: dressesChart.id, sort: 7 },
@@ -104,34 +103,6 @@ async function main() {
     });
   }
 
-  // ── Collections ──
-  const winter = await db.collection.upsert({
-    where: { slug: "winter-2026" },
-    update: {},
-    create: {
-      slug: "winter-2026",
-      nameAr: "مجموعة شتاء ٢٠٢٦",
-      nameEn: "Winter 2026",
-      descriptionAr: "دفء وأناقة لشتاء مختلف.",
-      descriptionEn: "Warmth and elegance for a different winter.",
-      isActive: true,
-      sortOrder: 1,
-    },
-  });
-  const evening = await db.collection.upsert({
-    where: { slug: "evening-edit" },
-    update: {},
-    create: {
-      slug: "evening-edit",
-      nameAr: "إطلالات السهرة",
-      nameEn: "Evening Edit",
-      descriptionAr: "قطع مختارة لليالي الخاصة.",
-      descriptionEn: "Selected pieces for special nights.",
-      isActive: true,
-      sortOrder: 2,
-    },
-  });
-
   // ── Products ──
   type P = {
     slug: string; nameAr: string; nameEn: string; cat: string;
@@ -148,7 +119,7 @@ async function main() {
       descEn: "A luxurious velvet tracksuit in royal burgundy with a warm cotton lining and a modern cut for home and outings. Premium metal zipper and side pockets.",
       colors: ["burgundy", "black", "beige"],
       sizes: ["S", "M", "L", "XL", "XXL"],
-      featured: true, isNew: true, isBest: true, collections: ["winter-2026"], chart: tracksuitChart.id,
+      featured: true, isNew: true, isBest: true, chart: tracksuitChart.id,
     },
     {
       slug: "knitted-tracksuit-beige", nameAr: "ترنج تريكو بيج", nameEn: "Knitted Tracksuit — Beige",
@@ -157,7 +128,7 @@ async function main() {
       descEn: "Soft knitted tracksuit in calm beige, silky touch and excellent shape retention after washing. Perfect for an elegant everyday look.",
       colors: ["beige", "ivory", "brown"],
       sizes: ["S", "M", "L", "XL"],
-      isNew: true, collections: ["winter-2026"], chart: tracksuitChart.id,
+      isNew: true, chart: tracksuitChart.id,
     },
     {
       slug: "wool-blend-suit-charcoal", nameAr: "سوت صوف كلاسيك", nameEn: "Wool-Blend Classic Suit",
@@ -166,16 +137,7 @@ async function main() {
       descEn: "Blazer-and-trousers suit in a wool blend with an elegant straight cut for a feminine formal look. Fully lined.",
       colors: ["black", "burgundy", "navy"],
       sizes: ["S", "M", "L", "XL"],
-      featured: true, isBest: true, collections: ["evening-edit"],
-    },
-    {
-      slug: "linen-two-piece-ivory", nameAr: "طقم قطعتين كتان عاجي", nameEn: "Linen Two-Piece — Ivory",
-      cat: "two-piece", price: 990,
-      descAr: "طقم من قطعتين بقماش الكتان الطبيعي، قميص واسع وبنطلون بحزام مطاطي مريح. خيار مثالي للصيف.",
-      descEn: "Two-piece set in natural linen with a relaxed shirt and comfortable elastic-waist trousers. A perfect summer choice.",
-      colors: ["ivory", "beige", "olive"],
-      sizes: ["S", "M", "L", "XL", "XXL"],
-      isNew: true,
+      featured: true, isBest: true,
     },
     {
       slug: "satin-blouse-gold", nameAr: "بلوزة ساتان ذهبية", nameEn: "Satin Blouse — Gold",
@@ -243,12 +205,6 @@ async function main() {
         isBestSeller: !!p.isBest,
         categoryId: cats[p.cat].id,
         sizeChartId: p.chart ?? null,
-        collections: {
-          create: (p.collections ?? []).map((c, i) => ({
-            collectionId: c === "winter-2026" ? winter.id : evening.id,
-            sortOrder: i,
-          })),
-        },
         images: {
           create: [
             { url: placeholder, altAr: p.nameAr, altEn: p.nameEn, sortOrder: 0 },
@@ -280,7 +236,7 @@ async function main() {
     }
   }
 
-  console.log("✔ Seed complete: 8 products, variants with independent stock.");
+  console.log("✔ Seed complete: 7 products, variants with independent stock.");
 }
 
 main()
