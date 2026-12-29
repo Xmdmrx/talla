@@ -99,7 +99,7 @@ const ar = {
   },
   home: {
     products: "منتجاتنا",
-    heroTitle: "ترنجات وسوتس وأزياء نسائية — توصيل لكل مصر",
+    heroTitle: "ترنجات وسوتس وأزياء نسائية",
     heroDesc: "تشكيلة مختارة بخامات مريحة وقَصّات مدروسة — وتوصيل لجميع محافظات مصر.",
     featuredCategories: "تسوقي حسب الفئة",
     newArrivals: "وصل حديثًا",
@@ -229,7 +229,7 @@ const en: Dictionary = {
   },
   home: {
     products: "Our Products",
-    heroTitle: "Tracksuits, suits and women's fashion — delivered across Egypt",
+    heroTitle: "Tracksuits, suits and women's fashion",
     heroDesc: "A curated selection with comfortable fabrics and considered cuts — delivered across Egypt.",
     featuredCategories: "Shop by Category",
     newArrivals: "New Arrivals",
