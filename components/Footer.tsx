@@ -27,6 +27,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             <li><Link href={`/${locale}/terms`} className="link-underline">{dict.footer.terms}</Link></li>
           </ul>
         </div>
+      </div>
 
       <div className="border-t border-beige py-4 text-center text-xs text-charcoal/50">
         © TALLA — {dict.footer.rights} · {dict.misc.demoNote}
