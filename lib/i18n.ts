@@ -125,6 +125,7 @@ const ar = {
     payments: "طرق الدفع",
     rights: "جميع الحقوق محفوظة",
     whatsapp: "واتساب",
+    instagram: "إنستجرام",
   },
   misc: {
     egp: "جنيه",
@@ -255,6 +256,7 @@ const en: Dictionary = {
     payments: "Payment Methods",
     rights: "All rights reserved",
     whatsapp: "WhatsApp",
+    instagram: "Instagram",
   },
   misc: {
     egp: "EGP",

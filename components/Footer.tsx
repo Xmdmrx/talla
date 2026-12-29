@@ -5,7 +5,7 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/BrandIcons";
 export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <footer className="border-t border-beige bg-ivory">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-10 overflow-hidden px-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <p className="font-display text-xl font-semibold tracking-[0.3em] text-burgundy">TALLA</p>
           <p className="mt-1 text-[10px] tracking-[0.4em] text-burgundy">{dict.brandTagline.toUpperCase()}</p>
@@ -23,7 +23,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
             </li>
             <li>
               <a href="https://instagram.com/talla.eg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 link-underline">
-                <InstagramIcon className="h-4 w-4 text-burgundy" /> Instagram
+                <InstagramIcon className="h-4 w-4 text-burgundy" /> {dict.footer.instagram}
               </a>
             </li>
           </ul>

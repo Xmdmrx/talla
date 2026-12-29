@@ -18,13 +18,15 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       icon: WhatsAppIcon,
       title: d.footer.whatsapp,
       sub: PHONE_DISPLAY,
+      caption: isAr ? "ابدئي محادثة في أي وقت" : "Start a chat anytime",
       dir: "ltr" as const,
     },
     {
       href: INSTAGRAM,
       icon: InstagramIcon,
-      title: "Instagram",
+      title: d.footer.instagram,
       sub: "@talla.eg",
+      caption: isAr ? "شوفي آخر الإطلالات أولًا" : "See the latest looks first",
       dir: "ltr" as const,
     },
   ];
@@ -54,6 +56,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             <span className="text-xs text-charcoal/60" dir={c.dir}>
               {c.sub}
             </span>
+            <span className="mt-1 text-xs text-charcoal/45">{c.caption}</span>
           </a>
         ))}
       </div>
