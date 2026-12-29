@@ -22,7 +22,7 @@ export default function ProductGallery({
               key={i}
               type="button"
               onClick={() => setActive(i)}
-              className={`overflow-hidden border-2 ${i === active ? "border-burgundy" : "border-transparent hover:border-gold"}`}
+              className={`overflow-hidden border-2 ${i === active ? "border-burgundy" : "border-transparent hover:border-burgundy"}`}
               aria-label={`Image ${i + 1}`}
             >
               <img src={img.url} alt={img.alt ?? alt} className="h-20 w-16 object-cover" />

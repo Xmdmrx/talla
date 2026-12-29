@@ -22,13 +22,6 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
 
   return (
     <header className="sticky top-0 z-50 border-b border-beige bg-ivory/95 backdrop-blur">
-      {/* Announcement bar */}
-      <div className="bg-burgundy px-4 py-2 text-center text-xs tracking-wide text-ivory">
-        {locale === "ar"
-          ? "شحن مجاني للطلبات فوق ١٥٠٠ جنيه — الدفع التجريبي متاح الآن"
-          : "Free shipping on orders over EGP 1,500 — Demo checkout now live"}
-      </div>
-
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
         {/* mobile menu button */}
         <button
@@ -46,7 +39,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           <span className="font-display text-2xl font-semibold tracking-[0.35em] text-burgundy">
             TALLA
           </span>
-          <span className="text-[9px] tracking-[0.45em] text-gold">
+          <span className="text-[9px] tracking-[0.45em] text-burgundy">
             {dict.brandTagline.toUpperCase()}
           </span>
         </Link>

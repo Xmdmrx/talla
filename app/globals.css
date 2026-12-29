@@ -1,18 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* TALLA brand palette */
+  /* TALLA brand palette — one accent + neutrals */
   --color-burgundy: #64152f;
   --color-burgundy-dark: #4a0f22;
   --color-wine: #491024;
-  --color-gold: #c6ae87;
-  --color-gold-light: #dcc9a4;
   --color-ivory: #f8f7f2;
   --color-beige: #e9dfd0;
   --color-charcoal: #292329;
 
-  --font-serif: var(--font-playfair), "Georgia", serif;
-  --font-sans: var(--font-alexandria), var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-alexandria), system-ui, sans-serif;
 }
 
 :root {
@@ -27,12 +24,13 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 [dir="rtl"] .font-display {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* subtle editorial underline link */

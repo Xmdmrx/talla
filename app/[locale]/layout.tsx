@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Alexandria, Manrope } from "next/font/google";
+import { Alexandria } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDict, isLocale, dir, locales } from "@/lib/i18n";
@@ -7,19 +7,9 @@ import { CartProvider } from "@/lib/cart";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
 const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
   variable: "--font-alexandria",
-  display: "swap",
-});
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -57,7 +47,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dir(locale)} suppressHydrationWarning>
       <body
-        className={`${playfair.variable} ${alexandria.variable} ${manrope.variable} min-h-screen antialiased`}
+        className={`${alexandria.variable} min-h-screen antialiased`}
       >
         <CartProvider>
           <Header locale={locale} dict={d} />

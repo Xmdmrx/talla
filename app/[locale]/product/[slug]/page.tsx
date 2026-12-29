@@ -138,7 +138,7 @@ export default async function ProductPage({ params }: Props) {
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="font-display mb-8 text-2xl text-burgundy">{d.product.related}</h2>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} locale={locale as "ar" | "en"} />
             ))}
@@ -159,7 +159,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <summary className="cursor-pointer list-none text-sm font-semibold tracking-wide text-charcoal marker:hidden">
         <span className="flex items-center justify-between">
           {title}
-          <span className="text-gold transition-transform group-open:rotate-45">＋</span>
+          <span className="text-burgundy transition-transform group-open:rotate-45">＋</span>
         </span>
       </summary>
       <div className="mt-3">{children}</div>

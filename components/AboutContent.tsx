@@ -5,7 +5,6 @@ export async function AboutContent({ locale }: { locale: string }) {
   const isAr = locale === "ar";
   return (
     <div className="mx-auto max-w-3xl px-4 py-16">
-      <p className="text-center text-xs tracking-[0.3em] text-gold uppercase">{d.home.brandStoryKicker}</p>
       <h1 className="font-display mt-3 text-center text-4xl text-burgundy">{d.home.brandStoryTitle}</h1>
       <p className="mt-8 text-center text-sm leading-9 text-charcoal/75">{d.home.brandStory}</p>
 

@@ -33,14 +33,6 @@ export default function ProductCard({
           className="aspect-[4/5] w-full object-cover"
           loading="lazy"
         />
-        {off !== null && (
-          <span className="absolute top-3 start-3 bg-burgundy px-2.5 py-1 text-[11px] tracking-wide text-ivory">
-            {locale === "ar" ? `خصم ${off}%` : `-${off}%`}
-          </span>
-        )}
-        {product.priceSale && product.priceSale !== product.priceRegular && off === null && (
-          <span className="absolute top-3 start-3 bg-burgundy px-2.5 py-1 text-[11px] text-ivory">SALE</span>
-        )}
       </div>
       <div className="pt-3">
         <h3 className="text-sm font-medium text-charcoal transition-colors group-hover:text-burgundy">

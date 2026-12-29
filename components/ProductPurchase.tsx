@@ -125,7 +125,7 @@ export default function ProductPurchase({
                 title={locale === "ar" ? c.nameAr : c.nameEn}
                 aria-label={locale === "ar" ? c.nameAr : c.nameEn}
                 className={`h-9 w-9 rounded-full border-2 transition-all ${
-                  active ? "border-burgundy ring-1 ring-burgundy ring-offset-2" : disabled ? "border-transparent opacity-25" : "border-beige hover:border-gold"
+                  active ? "border-burgundy ring-1 ring-burgundy ring-offset-2" : disabled ? "border-transparent opacity-25" : "border-beige hover:border-burgundy"
                 }`}
                 style={{ backgroundColor: c.hex }}
               />

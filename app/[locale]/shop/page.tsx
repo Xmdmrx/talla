@@ -53,7 +53,7 @@ export default async function ShopPage({ params, searchParams }: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10">
+    <div className="mx-auto max-w-7xl px-4 py-16">
       <h1 className="font-display text-3xl text-burgundy">{d.shop.title}</h1>
       <p className="mt-1 text-sm text-charcoal/60">
         {total} {d.shop.resultsCount}
@@ -121,7 +121,7 @@ export default async function ShopPage({ params, searchParams }: Props) {
                   name="min"
                   placeholder={d.shop.min}
                   defaultValue={sp.min}
-                  className="w-full border border-beige px-2 py-1.5 text-xs outline-none focus:border-gold"
+                  className="w-full border border-beige px-2 py-1.5 text-xs outline-none focus:border-burgundy"
                 />
                 <span className="text-charcoal/40">—</span>
                 <input
@@ -129,7 +129,7 @@ export default async function ShopPage({ params, searchParams }: Props) {
                   name="max"
                   placeholder={d.shop.max}
                   defaultValue={sp.max}
-                  className="w-full border border-beige px-2 py-1.5 text-xs outline-none focus:border-gold"
+                  className="w-full border border-beige px-2 py-1.5 text-xs outline-none focus:border-burgundy"
                 />
                 <button className="shrink-0 bg-burgundy px-3 py-1.5 text-xs text-ivory">
                   {d.actions.applyFilters}
@@ -180,7 +180,7 @@ export default async function ShopPage({ params, searchParams }: Props) {
           {items.length === 0 ? (
             <p className="py-20 text-center text-sm text-charcoal/60">{d.product.none}</p>
           ) : (
-            <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-6 md:grid-cols-3">
               {items.map((p) => (
                 <ProductCard key={p.id} product={p} locale={locale as "ar" | "en"} />
               ))}

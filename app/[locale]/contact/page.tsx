@@ -15,20 +15,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           ? "فريق خدمة العملاء متاح يوميًا من ١٠ صباحًا حتى ١٠ مساءً. أسرع طريقة للتواصل هي واتساب."
           : "Our customer care team is available daily from 10 AM to 10 PM. WhatsApp is the fastest way to reach us."}
       </p>
-      <div className="mt-10 flex flex-col items-center gap-4">
-        <a
-          href="https://wa.me/201000000000"
-          className="inline-flex items-center gap-2 bg-burgundy px-8 py-3.5 text-sm text-ivory hover:bg-burgundy-dark"
-        >
-          {d.footer.whatsapp} — <span dir="ltr">+20 100 000 0000</span>
-        </a>
-        <a href="mailto:hello@talla.eg" className="link-underline text-sm text-charcoal/70" dir="ltr">
-          hello@talla.eg
-        </a>
-        <p className="text-xs text-charcoal/50">
-          {isAr ? "القاهرة، مصر" : "Cairo, Egypt"}
-        </p>
-      </div>
+      <p className="mt-10 text-sm text-charcoal/60">
+        {isAr ? "قنوات التواصل الرسمية سيتم الإعلان عنها عند الإطلاق." : "Official contact channels will be announced at launch."}
+      </p>
     </div>
   );
 }

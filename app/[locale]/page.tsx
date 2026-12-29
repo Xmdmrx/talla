@@ -27,9 +27,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <div>
       {/* ── Hero ── */}
       <section className="relative overflow-hidden bg-beige">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-20 md:grid-cols-2 md:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 md:grid-cols-2 md:py-28">
           <div className="order-2 md:order-1">
-            <p className="text-xs tracking-[0.3em] text-gold uppercase">{d.home.heroKicker}</p>
             <h1 className="font-display mt-4 text-4xl leading-tight text-burgundy md:text-6xl">
               {d.home.heroTitle}
             </h1>
@@ -52,14 +51,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
           <div className="order-1 md:order-2">
-            <div className="relative">
-              <div className="absolute -top-4 -start-4 h-full w-full border border-gold" aria-hidden />
-              <img
-                src="/images/placeholder.svg"
-                alt={d.brand}
-                className="relative aspect-[4/5] w-full max-w-md mx-auto object-cover"
-              />
-            </div>
+            <img
+              src="/images/categories/suits.jpg"
+              alt={d.home.heroTitle}
+              className="aspect-[4/5] w-full max-w-md mx-auto object-cover"
+            />
           </div>
         </div>
       </section>
@@ -68,14 +64,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="mx-auto max-w-7xl px-4 py-16">
         <div className="mb-8 text-center">
           <h2 className="font-display text-3xl text-burgundy">{d.home.featuredCategories}</h2>
-          <div className="mx-auto mt-3 h-px w-16 bg-gold" />
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {categories.map((c) => (
             <Link
               key={c.id}
               href={`/${locale}/shop?category=${c.slug}`}
-              className="card-img-zoom group block text-center"
+              className="group block text-center"
             >
               <div className="overflow-hidden bg-beige">
                 <img
@@ -94,9 +89,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* ── Brand story ── */}
-      <section className="bg-beige/60 py-20">
+      <section className="bg-beige/60 py-16">
         <div className="mx-auto max-w-2xl px-4 text-center">
-          <p className="text-xs tracking-[0.3em] text-gold uppercase">{d.home.brandStoryKicker}</p>
           <h2 className="font-display mt-3 text-3xl text-burgundy">{d.home.brandStoryTitle}</h2>
           <p className="mt-6 text-sm leading-8 text-charcoal/75">{d.home.brandStory}</p>
         </div>
@@ -110,7 +104,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {d.actions.viewAll}
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {bestSellers.map((p) => (
             <ProductCard key={p.id} product={p} locale={locale as "ar" | "en"} />
           ))}

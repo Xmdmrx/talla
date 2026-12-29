@@ -19,7 +19,7 @@ export default async function CollectionsPage({
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12">
+    <div className="mx-auto max-w-7xl px-4 py-16">
       <h1 className="font-display mb-2 text-3xl text-burgundy">{d.nav.collections}</h1>
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {collections.map((c) => (

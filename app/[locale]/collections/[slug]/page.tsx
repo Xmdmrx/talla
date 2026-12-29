@@ -33,7 +33,6 @@ export default async function CollectionPage({ params }: Props) {
       {/* banner */}
       <section className="bg-beige py-16 text-center">
         <div className="mx-auto max-w-2xl px-4">
-          <p className="text-xs tracking-[0.3em] text-gold uppercase">{d.nav.collections}</p>
           <h1 className="font-display mt-3 text-4xl text-burgundy">
             {isAr ? collection.nameAr : collection.nameEn}
           </h1>
@@ -45,7 +44,7 @@ export default async function CollectionPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-12">
+      <div className="mx-auto max-w-7xl px-4 py-16">
         {products.length === 0 ? (
           <p className="py-16 text-center text-sm text-charcoal/60">{d.product.none}</p>
         ) : (
