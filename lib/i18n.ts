@@ -98,7 +98,7 @@ const ar = {
     hint: "جربي كلمات مختلفة أو تصفحي الفئات.",
   },
   home: {
-    heroKicker: "تشكيلة جديدة كل موسم",
+    products: "منتجاتنا",
     heroTitle: "ترنجات وسوتس وأزياء نسائية — توصيل لكل مصر",
     heroDesc: "ترنجات وسوتس بتصاميم راقية وخامات فاخرة، صُممت لتبرز أنوثتك في كل تفصيل.",
     featuredCategories: "تسوقي حسب الفئة",
@@ -228,7 +228,7 @@ const en: Dictionary = {
     hint: "Try different keywords or browse our categories.",
   },
   home: {
-    heroKicker: "A New Collection Every Season",
+    products: "Our Products",
     heroTitle: "Tracksuits, suits and women's fashion — delivered across Egypt",
     heroDesc: "Tracksuits and suits with refined designs and premium fabrics, made to highlight your femininity in every detail.",
     featuredCategories: "Shop by Category",

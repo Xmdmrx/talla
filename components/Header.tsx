@@ -14,7 +14,6 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
   const nav: NavItem[] = [
     { label: dict.nav.home, href: `/${locale}` },
     { label: dict.nav.shop, href: `/${locale}/shop` },
-    { label: dict.nav.bestSellers, href: `/${locale}/shop?sort=best` },
     { label: dict.nav.offers, href: `/${locale}/shop?sale=1` },
     { label: dict.nav.about, href: `/${locale}/about` },
     { label: dict.nav.contact, href: `/${locale}/contact` },
