@@ -4,7 +4,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <footer className="border-t border-beige bg-ivory">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <p className="font-display text-xl font-semibold tracking-[0.3em] text-burgundy">TALLA</p>
           <p className="mt-1 text-[10px] tracking-[0.4em] text-burgundy">{dict.brandTagline.toUpperCase()}</p>
@@ -28,7 +28,6 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           </ul>
         </div>
 
-        <div>
       <div className="border-t border-beige py-4 text-center text-xs text-charcoal/50">
         © TALLA — {dict.footer.rights} · {dict.misc.demoNote}
       </div>
