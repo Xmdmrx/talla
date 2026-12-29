@@ -12,6 +12,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     where: { status: "ACTIVE", deletedAt: null },
     include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } },
     orderBy: { createdAt: "desc" },
+    take: 4,
   });
 
   return (
@@ -53,8 +54,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* ── Products ── */}
       <section className="mx-auto max-w-7xl px-4 py-16">
-        <div className="mb-8 text-center">
+        <div className="mb-8 flex items-end justify-between">
           <h2 className="font-display text-3xl text-burgundy">{d.home.products}</h2>
+          <Link href={`/${locale}/shop`} className="link-underline text-sm text-charcoal/70">
+            {d.actions.viewAll}
+          </Link>
         </div>
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {products.map((p) => (
