@@ -1,4 +1,5 @@
 import { getDict } from "@/lib/i18n";
+import { InstagramIcon, WhatsAppIcon } from "@/components/BrandIcons";
 
 export const metadata = { title: "Contact Us" };
 
@@ -11,33 +12,50 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const d = getDict(locale);
   const isAr = locale === "ar";
 
+  const channels = [
+    {
+      href: WHATSAPP,
+      icon: WhatsAppIcon,
+      title: d.footer.whatsapp,
+      sub: PHONE_DISPLAY,
+      dir: "ltr" as const,
+    },
+    {
+      href: INSTAGRAM,
+      icon: InstagramIcon,
+      title: "Instagram",
+      sub: "@talla.eg",
+      dir: "ltr" as const,
+    },
+  ];
+
   return (
-    <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-      <h1 className="font-display text-4xl text-burgundy">{d.nav.contact}</h1>
-      <p className="mt-4 text-sm leading-8 text-charcoal/70">
+    <div className="mx-auto max-w-2xl px-4 py-16">
+      <h1 className="font-display text-center text-4xl text-burgundy">{d.nav.contact}</h1>
+      <p className="mt-4 text-center text-sm leading-8 text-charcoal/70">
         {isAr
           ? "أسرع طريقة للتواصل هي واتساب، أو تابعينا على إنستجرام لأحدث الإطلالات."
           : "The fastest way to reach us is WhatsApp, or follow us on Instagram for the latest looks."}
       </p>
 
-      <div className="mt-10 flex flex-col items-center gap-4">
-        <a
-          href={WHATSAPP}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-burgundy px-8 py-3.5 text-sm text-ivory hover:bg-burgundy-dark"
-        >
-          {d.footer.whatsapp} — <span dir="ltr">{PHONE_DISPLAY}</span>
-        </a>
-        <a
-          href={INSTAGRAM}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-underline text-sm text-charcoal/70"
-          dir="ltr"
-        >
-          @talla.eg — Instagram
-        </a>
+      <div className="mx-auto mt-10 grid max-w-md gap-4 sm:grid-cols-2">
+        {channels.map((c) => (
+          <a
+            key={c.title}
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col items-center gap-3 border border-beige bg-white/50 px-6 py-8 text-center transition-colors hover:border-burgundy"
+          >
+            <c.icon className="h-8 w-8 text-burgundy" />
+            <span className="text-sm font-semibold text-charcoal group-hover:text-burgundy">
+              {c.title}
+            </span>
+            <span className="text-xs text-charcoal/60" dir={c.dir}>
+              {c.sub}
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   );

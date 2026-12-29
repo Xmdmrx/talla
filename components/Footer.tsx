@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { InstagramIcon, WhatsAppIcon } from "@/components/BrandIcons";
 
 export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -15,8 +16,16 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <h4 className="mb-4 text-sm font-semibold tracking-wide">{dict.footer.support}</h4>
           <ul className="space-y-2.5 text-sm text-charcoal/70">
             <li><Link href={`/${locale}/contact`} className="link-underline">{dict.nav.contact}</Link></li>
-            <li><a href="https://wa.me/201000005340" target="_blank" rel="noopener noreferrer" className="link-underline">{dict.footer.whatsapp}</a></li>
-            <li><a href="https://instagram.com/talla.eg" target="_blank" rel="noopener noreferrer" className="link-underline">Instagram — @talla.eg</a></li>
+            <li>
+              <a href="https://wa.me/201000005340" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 link-underline">
+                <WhatsAppIcon className="h-4 w-4 text-burgundy" /> {dict.footer.whatsapp}
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/talla.eg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 link-underline">
+                <InstagramIcon className="h-4 w-4 text-burgundy" /> Instagram
+              </a>
+            </li>
           </ul>
         </div>
 
